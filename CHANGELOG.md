@@ -2,6 +2,35 @@
 
 All notable changes to the `quantum-computing.skill` package are documented here.
 
+## [Unreleased]
+
+### Added
+
+- **`uniqc-real-chip`** — production real-hardware execution & chip-screening
+  skill (OriginQ `WK_C180*` primary, plus multi-backend notes for TianYan /
+  Quark / IBM / local `dummy:*` noisy preview) with self-contained scripts:
+  - `light_loader.py`: lightweight `OriginQAdapter` loader (skipping full
+    top-level `import uniqc` startup) + virtual `RZ` folding into native
+    `RPhi(pi/2, phi)` + `CZ` OriginIR.
+  - `snapshot_chip.py`: read-only live topology & available-qubit snapshot.
+  - `checkup_core.py` / `screen_build.py` / `screen_grade.py`: compressed
+    parallel `chip_checkup` (~48 circuits for full `WK_C180_3` vs ~1,279
+    serial) + crosstalk-isolated `--mode apart` (distance ≥ 3 DSatur coloring),
+    with the 2-qubit bit-order fix (`cbit0=1, cbit1=0`), non-palindromic
+    endianness markers, noiseless preflight audit, 3-tier Neill $F_{\text{XEB}}$
+    grading, health PNG plotting, and drift diffing.
+  - `select_region.py`: risk-weighted 1D chain, 2D compact cluster, and
+    low-diameter tree selection avoiding failed (❌) qubits/edges.
+  - `submit_guarded.py` / `retrieve_verify.py` / `test_suite.py`: dry-run-by-default
+    idempotent submission (`approval.json` SHA-256 lock + exclusive `attempt`
+    lock + `OriginQAdapter.dry_run`), offline-resilient 3-way count verification
+    (`probCount` == `raw` == normalized binary `counts`) + independent UniQC
+    cross-check, and zero-shot offline regression suite.
+- Cross-linked `uniqc-real-chip` from `uniqc-cloud-submit`,
+  `uniqc-platform-verify`, and `uniqc-basic-usage` (and updated a leftover
+  `IBM/Quafu/Quark` cache-refresh note in `uniqc-platform-verify` to
+  `OriginQ/IBM/Quark/TianYan/LogicalQubit`).
+
 ## [0.1.1] - 2026-10-01 — UnifiedQuantum 0.1.1 alignment
 
 ### Changed

@@ -72,6 +72,7 @@ Python ≥ 3.12）并重新并入 `[all]`；**config schema 版本化**
 
 流程类（按场景细分）：
 
+- `uniqc-real-chip`: **实战真机闭环 + 芯片选区粗测** —— 秒级轻量加载 `OriginQAdapter`（绕过顶层冷启动）、实时拓扑快照、内置双比特位序修复的压缩并行 `chip_checkup` 粗筛（~48 条全片 + 抗串扰 `apart`）、避红档 1D 链 / 2D 紧凑团簇 / 树形子图选区、原生 `RPhi`+`CZ`（虚拟 `RZ` 折叠）锁物理位幂等提交（`approval.json` 哈希锁 + 防重交）与 `probCount`/`raw`/`counts` 三层核验。
 - `uniqc-cloud-submit`: 真机 / 云端端到端提交 —— `uniqc doctor` 健康检查、把 Python `Circuit` 持久化为 `.originir` / `.qasm`、`dry_run_task` → `submit_task`（单 `--backend provider:chip` 标志）→ `query_task` / `poll_result` → `wait_for_result` / `get_result`，以及 `uqt_*` 任务 ID / shard 映射。
 - `uniqc-result-analysis`: `UnifiedResult` 解析、counts / probability 表、histogram / distribution 可视化、Pauli 期望、circuit + timeline HTML、双跑对比（TV / Hellinger）。
 - `uniqc-xeb-qem`: XEB 1q / 2q / parallel / parallel-CZ benchmarking、Readout 标定与 QEM（`ReadoutEM.apply` / `M3Mitigator.apply`），含 0.0.13 严格 pre-flight 策略 + `find_cached_results(result_type=...)`、`StaleCalibrationError` 注意事项、`~/.uniqc/calibration_cache/` 布局。
@@ -171,6 +172,7 @@ npx skills add IAI-USTC-Quantum/quantum-computing.skill --list
 - `skills/uniqc-basic-usage/`：通用 skill 主入口（基础使用、CLI、模拟、配置等）。
 - `skills/uniqc-doctor-config/`：环境诊断 + 配置 / 依赖 / 缓存 / proxy / token 排查。
 - `skills/uniqc-platform-verify/`：校验芯片元数据准确性（拓扑 / 标定 / 测得 vs 厂商）。
+- `skills/uniqc-real-chip/`：流程类 —— 实战真机闭环（轻量加载 + 并行 `chip_checkup` 选区粗测 + 1D/2D/树选区 + 幂等原生提交 + 三层核验）。
 - `skills/uniqc-cloud-submit/`：流程类 —— 健康检查 + 真机提交 + 任务追踪。
 - `skills/uniqc-result-analysis/`：流程类 —— 结果解析 + 可视化 + 期望值。
 - `skills/uniqc-xeb-qem/`：流程类 —— XEB 标定（含 parallel-CZ） + 读出错误缓解。

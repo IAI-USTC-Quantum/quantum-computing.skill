@@ -1,0 +1,7 @@
+interface:
+  display_name: "Uniqc Real-Chip Execution & Screening"
+  short_description: "Production real-hardware workflow for UniQC v0.1.0+ (OriginQ WK_C180 & multi-backend): lightweight adapter loading, live topology snapshot, compressed parallel chip_checkup (~48 circuits, bit-order fixed), 1D/2D/tree region selection, guarded native submission, and 3-way verified retrieval."
+  default_prompt: "Use $uniqc-real-chip to snapshot live chip topology, build/grade a parallel chip_checkup screen, select a clean 1D/2D/tree region, dry-run native circuits, and verify retrieved counts."
+
+policy:
+  allow_implicit_invocation: true

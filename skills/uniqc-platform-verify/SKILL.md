@@ -80,8 +80,11 @@ for q in target:
 ## Practical defaults
 
 - **Always run `uniqc backend update --platform <p>` before the audit**
-  (uniqc 0.0.13 actually does this for IBM/Quafu/Quark; pre-0.0.13
-  silently no-op'd for IBM).
+  (uniqc ≥ 0.1.0 refreshes `get_chip_characterization()` across
+  OriginQ / IBM / Quark / TianYan / LogicalQubit). For fast full-chip
+  OriginQ screening (~48 parallel circuits with bit-order-fixed
+  `chip_checkup`) and 1D/2D/tree region picking, hand off to
+  **`uniqc-real-chip`**.
 - **Audit a small region first** (≤ 4 qubits, 1q + 2q + readout) before
   spending shots on a full-chip parallel XEB.
 - For the **strict pre-flight policy** added in 0.0.13: if

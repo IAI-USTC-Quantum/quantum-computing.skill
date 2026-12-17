@@ -106,6 +106,11 @@ Then:
   qiskit, which is now a **core dependency** in uniqc 0.0.13 (no extra
   install required); set `local_compile=0` to skip. `auto_compile` is also
   fixed in 0.0.13 to actually run when no `compile_options` are provided.
+- For **OriginQ production real-chip runs** (live topology snapshot,
+  compressed parallel `chip_checkup` screening with the 2-qubit bit-order fix,
+  1D/2D/tree region selection, lightweight `OriginQAdapter` loading, native
+  `RPhi`+`CZ` physical-qubit lock with `auto_mapping=False`, `approval.json`
+  hash lock, and 3-way count verification), hand off to **`uniqc-real-chip`**.
 - **Packaging extras (uniqc ≥ 0.1.0)** — `unified-quantum` is now a
   pure-Python wheel (the C++ kernel moved to the standalone
   `uniqc-cppsimulator` dependency; import name `uniqc_cpp` unchanged).

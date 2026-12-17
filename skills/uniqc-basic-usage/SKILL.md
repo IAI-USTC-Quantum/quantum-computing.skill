@@ -16,7 +16,7 @@ UnifiedQuantum (current **0.1.1 release**) has six common surfaces:
 3. **Algorithm development**: compose ansatz helpers, simulators, analyzers, SciPy/PyTorch, and optimization loops.
 4. **Compile and dummy workflows**: use explicit dummy backend ids to check task, topology, and chip-backed noisy paths locally.
 5. **Calibration and QEM**: characterize chip errors with XEB (1q / 2q / parallel-CZ) and readout calibration, then mitigate measurement errors with ReadoutEM or M3Mitigator.
-6. **Cloud experiments**: discover a backend, dry-run, map/select qubits, submit through CLI/API (OriginQ, Quark, IBM, TianYan, LogicalQubit; Quafu removed in 0.1.0), then query and record results.
+6. **Cloud experiments**: discover a backend, dry-run, map/select qubits, submit through CLI/API (OriginQ, Quark, IBM, TianYan, LogicalQubit; Quafu removed in 0.1.0), then query and record results. For production OriginQ real-chip runs with compressed parallel `chip_checkup` screening and guarded native submission, use `uniqc-real-chip`.
 
 For new projects, assume a current UnifiedQuantum release. Do not discuss old release history unless the user is explicitly debugging an old environment.
 
